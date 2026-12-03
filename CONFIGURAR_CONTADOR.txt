@@ -1,0 +1,33 @@
+CONTADOR GLOBAL DE VISITAS - AJEDREZ DE NIEBLA
+
+El contador utiliza Cloudflare Pages Functions y Cloudflare D1.
+No utiliza localStorage: todos los visitantes comparten el mismo total.
+
+ESTRUCTURA
+- functions/api/visitas.js: endpoint /api/visitas
+- contador-d1.sql: tabla para almacenar el contador
+- index.html y script.js: muestran el total en el pie de página
+
+CONFIGURACIÓN EN CLOUDFLARE (después de subir a GitHub)
+1. En Cloudflare, entra en Workers & Pages > D1 SQL Database y crea una base de datos.
+   Nombre sugerido: ajedrez-niebla-contador
+2. Abre esa base de datos, entra en Consola SQL y ejecuta el contenido de contador-d1.sql.
+3. Abre tu proyecto en Workers & Pages > Pages.
+4. Ve a Settings > Functions > D1 database bindings (o Settings > Bindings).
+5. Añade el binding:
+   Variable name: DB
+   D1 database: ajedrez-niebla-contador
+6. Guarda y vuelve a desplegar la última versión (Retry deployment / nuevo commit).
+
+IMPORTANTE SOBRE LA CARPETA RAÍZ
+El ZIP contiene la carpeta ajedrez-de-niebla-web. Si subes esa carpeta dentro del repositorio,
+configura en Cloudflare Pages el Root directory como: /ajedrez-de-niebla-web
+Si subes directamente el CONTENIDO de esa carpeta a la raíz del repositorio,
+deja Root directory vacío.
+No elimines la carpeta functions: Cloudflare la necesita para crear /api/visitas.
+
+FUNCIONAMIENTO
+Cada carga de la página incrementa una vez el contador compartido.
+Recargar la página vuelve a contar una visita. El número aparece en el pie de página.
+Antes de configurar D1, el contador mostrará una raya (—); después de enlazar D1 y desplegar,
+mostrará el total acumulado.
