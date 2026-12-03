@@ -55,3 +55,4 @@ Se ha ampliado con presentación comercial, tablero, 32 piezas en dos acabados,
 leyendas y presentación en caja. Los datos técnicos y disponibilidad se dejan
 pendientes de confirmación para no publicar especificaciones no verificadas.
 Contador global conectado
+Actualización de conexión Cloudflare
